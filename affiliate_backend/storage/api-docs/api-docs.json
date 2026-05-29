@@ -1,0 +1,2246 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Affiliate Portal API",
+        "description": "API documentation for Affiliate Portal",
+        "contact": {
+            "email": "support@example.com"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost",
+            "description": "API Server"
+        },
+        {
+            "url": "/"
+        }
+    ],
+    "paths": {
+        "/api/admin/product-url/store": {
+            "post": {
+                "tags": [
+                    "UserProductUrl"
+                ],
+                "summary": "Store or update user product URLs",
+                "description": "Admins with role 1 or 2 can create or update products with URLs and credentials for a user.",
+                "operationId": "d4d3a46006e9897e466b25b68f47f7ab",
+                "requestBody": {
+                    "description": "User ID and list of products with URLs and credentials",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "user_id",
+                                    "products"
+                                ],
+                                "properties": {
+                                    "user_id": {
+                                        "description": "ID of the user",
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "products": {
+                                        "description": "Array of product entries",
+                                        "type": "array",
+                                        "items": {
+                                            "required": [
+                                                "product_category",
+                                                "sub_category",
+                                                "product"
+                                            ],
+                                            "properties": {
+                                                "product_category": {
+                                                    "description": "Product category ID",
+                                                    "type": "integer",
+                                                    "example": 3
+                                                },
+                                                "sub_category": {
+                                                    "description": "Product sub-category ID",
+                                                    "type": "integer",
+                                                    "example": 4
+                                                },
+                                                "product": {
+                                                    "description": "Product ID",
+                                                    "type": "integer",
+                                                    "example": 2
+                                                },
+                                                "portal_url": {
+                                                    "description": "Portal URL",
+                                                    "type": "string",
+                                                    "example": "https://example.com",
+                                                    "nullable": true
+                                                },
+                                                "portal_username": {
+                                                    "description": "Portal username",
+                                                    "type": "string",
+                                                    "example": "user@example.com",
+                                                    "nullable": true
+                                                },
+                                                "portal_password": {
+                                                    "description": "Portal password",
+                                                    "type": "string",
+                                                    "example": "password123",
+                                                    "nullable": true
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Products saved or updated successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Products saved or updated successfully"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden: Unauthorized access",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Unauthorized: Only Admins with role 1 or 2 can perform this action"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation errors",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "error"
+                                        },
+                                        "errors": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Something went wrong: error message here"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/user/lead-additional": {
+            "post": {
+                "tags": [
+                    "Leads-Additional"
+                ],
+                "summary": "Store additional lead data",
+                "description": "Store additional information related to a lead",
+                "operationId": "LeadAdditionalStore",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "lead_id",
+                                    "product_id",
+                                    "additional_data",
+                                    "transaction_status"
+                                ],
+                                "properties": {
+                                    "lead_id": {
+                                        "type": "integer",
+                                        "example": 123
+                                    },
+                                    "product_id": {
+                                        "type": "integer",
+                                        "example": 10
+                                    },
+                                    "additional_data": {
+                                        "description": "Additional data as JSON object",
+                                        "type": "object"
+                                    },
+                                    "transaction_status": {
+                                        "type": "string",
+                                        "example": "success"
+                                    },
+                                    "transaction_remark": {
+                                        "type": "string",
+                                        "example": "Optional remarks"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Lead Additional Data Successfully Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/LeadAdditional"
+                                            }
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead Additional Data Successfully Created"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/{role}/lead-product-transaction": {
+            "get": {
+                "tags": [
+                    "Leads-Additional"
+                ],
+                "summary": "Get Leads-Additional for authenticated admin or user",
+                "description": "Fetch Leads-Additional data. Role must be either 'admin' or 'user'.",
+                "operationId": "0b9712a4ae938e9b8f0d2e37ac9df021",
+                "parameters": [
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "Number of records per page (optional for pagination)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 10
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lead Additional records fetched successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead Additional records fetched successfully."
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "current_page": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "data": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "additional_data": {
+                                                                "type": "string",
+                                                                "example": "{}"
+                                                            },
+                                                            "transaction_status": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "transaction_status_text": {
+                                                                "type": "string",
+                                                                "example": "Success"
+                                                            },
+                                                            "transaction_remark": {
+                                                                "type": "string",
+                                                                "example": "Transaction completed."
+                                                            },
+                                                            "amount": {
+                                                                "type": "number",
+                                                                "format": "float",
+                                                                "example": 1000.5
+                                                            },
+                                                            "created_at": {
+                                                                "type": "string",
+                                                                "format": "date-time",
+                                                                "example": "2025-05-01T10:30:00Z"
+                                                            },
+                                                            "lead": {
+                                                                "properties": {
+                                                                    "name": {
+                                                                        "type": "string",
+                                                                        "example": "John Doe"
+                                                                    },
+                                                                    "email": {
+                                                                        "type": "string",
+                                                                        "example": "john@example.com"
+                                                                    },
+                                                                    "pan_no": {
+                                                                        "type": "string",
+                                                                        "example": "ABCDE1234F"
+                                                                    },
+                                                                    "pin_code": {
+                                                                        "type": "string",
+                                                                        "example": "560001"
+                                                                    },
+                                                                    "phone": {
+                                                                        "type": "string",
+                                                                        "example": "9876543210"
+                                                                    },
+                                                                    "city": {
+                                                                        "type": "string",
+                                                                        "example": "Bangalore"
+                                                                    },
+                                                                    "state": {
+                                                                        "type": "string",
+                                                                        "example": "Karnataka"
+                                                                    },
+                                                                    "application_status": {
+                                                                        "type": "string",
+                                                                        "example": "Approved"
+                                                                    },
+                                                                    "application_remark": {
+                                                                        "type": "string",
+                                                                        "example": "Eligible for disbursement"
+                                                                    }
+                                                                },
+                                                                "type": "object"
+                                                            },
+                                                            "product": {
+                                                                "properties": {
+                                                                    "product_name": {
+                                                                        "type": "string",
+                                                                        "example": "Home Loan"
+                                                                    }
+                                                                },
+                                                                "type": "object"
+                                                            },
+                                                            "user": {
+                                                                "properties": {
+                                                                    "full_name": {
+                                                                        "type": "string",
+                                                                        "example": "Support Executive"
+                                                                    }
+                                                                },
+                                                                "type": "object"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "last_page": {
+                                                    "type": "integer",
+                                                    "example": 3
+                                                },
+                                                "total": {
+                                                    "type": "integer",
+                                                    "example": 25
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "integer",
+                                            "example": 401
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Authentication required."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "integer",
+                                            "example": 500
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "An error occurred while fetching data."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/additional-update/{id}": {
+            "post": {
+                "tags": [
+                    "Leads-Additional"
+                ],
+                "summary": "Update Lead Additional record and process commission (Admin only)",
+                "description": "Allows an admin to update a lead's additional data such as transaction status, remark, amount, and transaction number. Commission is processed if applicable.",
+                "operationId": "UpdateLeadAdditional",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of the Lead Additional record",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 5
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "lead_id"
+                                ],
+                                "properties": {
+                                    "lead_id": {
+                                        "description": "ID of the lead",
+                                        "type": "integer",
+                                        "example": 10
+                                    },
+                                    "transaction_status": {
+                                        "description": "1 = Pending, 2 = Failed, 3 = Completed",
+                                        "type": "integer",
+                                        "example": 3
+                                    },
+                                    "transaction_remark": {
+                                        "type": "string",
+                                        "example": "Payment verified"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 15000.5
+                                    },
+                                    "transaction_number": {
+                                        "type": "string",
+                                        "example": "TXN123456789"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Lead additional data updated successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead additional data updated successfully."
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer",
+                                                    "example": 5
+                                                },
+                                                "transaction_status": {
+                                                    "type": "integer",
+                                                    "example": 3
+                                                },
+                                                "transaction_remark": {
+                                                    "type": "string",
+                                                    "example": "Payment verified"
+                                                },
+                                                "amount": {
+                                                    "type": "number",
+                                                    "format": "float",
+                                                    "example": 15000.5
+                                                },
+                                                "transaction_number": {
+                                                    "type": "string",
+                                                    "example": "TXN123456789"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Validation error or update not allowed",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Amount or Transaction Number already set for this record and cannot be updated."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized - Admin authentication required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Admin authentication required."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Lead or additional record not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead or additional record not found."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "An error occurred while updating lead additional data."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/user/lead-additional/update/{id}": {
+            "post": {
+                "tags": [
+                    "Leads-Additional"
+                ],
+                "summary": "Update Lead Additional Data (User only)",
+                "description": "Allows a logged-in user to update their own Lead Additional record.",
+                "operationId": "LeadAdditionalUpdate",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of the Lead Additional record to update",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "lead_id"
+                                ],
+                                "properties": {
+                                    "lead_id": {
+                                        "type": "integer",
+                                        "example": 101
+                                    },
+                                    "product_id": {
+                                        "type": "integer",
+                                        "example": 5
+                                    },
+                                    "transaction_status": {
+                                        "type": "string",
+                                        "example": "success"
+                                    },
+                                    "transaction_remark": {
+                                        "type": "string",
+                                        "example": "Documents verified"
+                                    },
+                                    "additional_data": {
+                                        "type": "object",
+                                        "example": {
+                                            "field1": "value1",
+                                            "field2": "value2"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Lead Additional Data Updated Successfully or No changes made",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead Additional Data Updated Successfully"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "product_id": {
+                                                    "type": "integer",
+                                                    "example": 5
+                                                },
+                                                "transaction_status": {
+                                                    "type": "string",
+                                                    "example": "success"
+                                                },
+                                                "transaction_remark": {
+                                                    "type": "string",
+                                                    "example": "Documents verified"
+                                                },
+                                                "additional_data": {
+                                                    "type": "object",
+                                                    "example": {
+                                                        "field1": "value1",
+                                                        "field2": "value2"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "lead_id is required."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "User authentication required"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden - Not authorized to update this record",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "You are not authorized to update this record."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead additional record not found."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "An error occurred: ..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/lead-additional/user": {
+            "get": {
+                "tags": [
+                    "Leads-Additional"
+                ],
+                "summary": "Get Lead Additional records for a single user (Admin Only)",
+                "description": "Fetch all LeadAdditional records for a specific user by user_id. Only accessible by Admin.",
+                "operationId": "GetSingleLeadAdditional",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "ID of the user whose LeadAdditional records are to be fetched",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 42
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lead Additional records fetched successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 101
+                                                    },
+                                                    "additional_data": {
+                                                        "type": "object"
+                                                    },
+                                                    "transaction_status": {
+                                                        "type": "string",
+                                                        "example": "success"
+                                                    },
+                                                    "transaction_remark": {
+                                                        "type": "string",
+                                                        "example": "Transaction completed"
+                                                    },
+                                                    "updated_at": {
+                                                        "type": "string",
+                                                        "format": "date-time",
+                                                        "example": "2025-05-21T12:34:56Z"
+                                                    },
+                                                    "lead": {
+                                                        "properties": {
+                                                            "name": {
+                                                                "type": "string",
+                                                                "example": "John Doe"
+                                                            },
+                                                            "email": {
+                                                                "type": "string",
+                                                                "example": "john@example.com"
+                                                            },
+                                                            "pan_no": {
+                                                                "type": "string",
+                                                                "example": "ABCDE1234F"
+                                                            },
+                                                            "pin_code": {
+                                                                "type": "string",
+                                                                "example": "560001"
+                                                            },
+                                                            "phone": {
+                                                                "type": "string",
+                                                                "example": "9876543210"
+                                                            },
+                                                            "city": {
+                                                                "type": "string",
+                                                                "example": "Mumbai"
+                                                            },
+                                                            "state": {
+                                                                "type": "string",
+                                                                "example": "Maharashtra"
+                                                            },
+                                                            "application_status": {
+                                                                "type": "string",
+                                                                "example": "Approved"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    },
+                                                    "product": {
+                                                        "properties": {
+                                                            "product_name": {
+                                                                "type": "string",
+                                                                "example": "Gold Loan"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead Additional records fetched successfully."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request: user_id missing or invalid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "user_id is required."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized: Admin authentication required.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Admin authentication required"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No records found for the specified user.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "No lead additional records found for this user."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "An error occurred while fetching the records."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/user/lead-store": {
+            "post": {
+                "tags": [
+                    "Leads"
+                ],
+                "summary": "Create a new lead and send OTP if required",
+                "operationId": "2b88fd3773412ed9a3e66319e82d8238",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Lead"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Lead Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OTP Sent Successfully"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "lead_id": {
+                                                    "type": "integer",
+                                                    "example": 123
+                                                },
+                                                "phone": {
+                                                    "type": "string",
+                                                    "example": "9876XXXX10"
+                                                },
+                                                "otp_required": {
+                                                    "type": "boolean",
+                                                    "example": true
+                                                },
+                                                "otp_expires_in": {
+                                                    "type": "integer",
+                                                    "example": 10
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Validation Error"
+                    },
+                    "500": {
+                        "description": "Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/user/lead-verify": {
+            "post": {
+                "tags": [
+                    "Leads"
+                ],
+                "summary": "Verify OTP and mark lead as verified",
+                "operationId": "0c10a240dde0211abe1232ed36913787",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "phone",
+                                    "otp"
+                                ],
+                                "properties": {
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "9876XXXX10"
+                                    },
+                                    "otp": {
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OTP Verified",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OTP Verified and Lead Updated Successfully"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "lead_id": {
+                                                    "type": "integer",
+                                                    "example": 123
+                                                },
+                                                "phone": {
+                                                    "type": "string",
+                                                    "example": "9876XXXX10"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid or Expired OTP"
+                    },
+                    "500": {
+                        "description": "Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/{role}/lead-index": {
+            "get": {
+                "tags": [
+                    "Leads"
+                ],
+                "summary": "Get leads for authenticated admin or user",
+                "description": "Fetch leads data. Role must be either 'admin' or 'user'.",
+                "operationId": "b2dd94b1e5ea6509b1c910f2046cf235",
+                "parameters": [
+                    {
+                        "name": "role",
+                        "in": "path",
+                        "description": "Role of the authenticated person (admin or user)",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "user"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "start_date",
+                        "in": "query",
+                        "description": "Filter leads from this date (format: Y-m-d)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-01-01"
+                        }
+                    },
+                    {
+                        "name": "end_date",
+                        "in": "query",
+                        "description": "Filter leads until this date (format: Y-m-d)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-01-31"
+                        }
+                    },
+                    {
+                        "name": "product_category",
+                        "in": "query",
+                        "description": "Filter by product category",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "product_sub_category",
+                        "in": "query",
+                        "description": "Filter by product sub-category",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "state",
+                        "in": "query",
+                        "description": "Filter by state",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "city",
+                        "in": "query",
+                        "description": "Filter by city",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Global search term",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "Pagination: number of results per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Leads retrieved successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Leads retrieved successfully"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "data": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/Lead"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Authentication Required."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/lead-update": {
+            "post": {
+                "tags": [
+                    "Leads"
+                ],
+                "summary": "Update Lead Details (Admin/User)",
+                "description": "Allows an authenticated admin or user to update lead information. Users can only update their own leads.",
+                "operationId": "ea627f316eb3283522cf26a13d6192a0",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "lead_id"
+                                ],
+                                "properties": {
+                                    "lead_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "name": {
+                                        "type": "string",
+                                        "example": "John Doe"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "john@example.com"
+                                    },
+                                    "pan_no": {
+                                        "type": "string",
+                                        "example": "ABCDE1234F"
+                                    },
+                                    "company_name": {
+                                        "type": "string",
+                                        "example": "ABC Pvt Ltd"
+                                    },
+                                    "address": {
+                                        "type": "string",
+                                        "example": "123 Street Name, Locality"
+                                    },
+                                    "pin_code": {
+                                        "type": "string",
+                                        "example": "560001"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "9876543210"
+                                    },
+                                    "employment_status": {
+                                        "type": "string",
+                                        "example": "Salaried"
+                                    },
+                                    "monthly_income": {
+                                        "type": "string",
+                                        "example": "50000"
+                                    },
+                                    "city": {
+                                        "type": "string",
+                                        "example": "Bangalore"
+                                    },
+                                    "state": {
+                                        "type": "string",
+                                        "example": "Karnataka"
+                                    },
+                                    "product_category_id": {
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "product_sub_category_id": {
+                                        "type": "integer",
+                                        "example": 5
+                                    },
+                                    "application_status": {
+                                        "type": "string",
+                                        "example": "Approved"
+                                    },
+                                    "application_remark": {
+                                        "type": "string",
+                                        "example": "Document verified and approved."
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Lead updated successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead updated successfully"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "lead_id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "name": {
+                                                    "type": "string",
+                                                    "example": "John Doe"
+                                                },
+                                                "email": {
+                                                    "type": "string",
+                                                    "example": "john@example.com"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Authentication Required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Authentication Required."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Lead not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead not found."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "An error occurred while updating the lead."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/lead-delete/{lead_id}": {
+            "delete": {
+                "tags": [
+                    "Leads"
+                ],
+                "summary": "Delete a lead (Admin or User)",
+                "description": "Admins can delete any lead. Users can delete only their own leads.",
+                "operationId": "6a0f1d8ea11e5584b9834fe3200fb527",
+                "parameters": [
+                    {
+                        "name": "lead_id",
+                        "in": "path",
+                        "description": "ID of the lead to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 123
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lead deleted successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead deleted successfully."
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "lead_id": {
+                                                    "type": "integer",
+                                                    "example": 123
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Authentication Required."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Lead not found or not authorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead not found or not authorized."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "An error occurred while deleting the lead."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/lead-singleindex/{id}": {
+            "get": {
+                "tags": [
+                    "Leads"
+                ],
+                "summary": "Get a single lead by ID (Admin or User)",
+                "description": "Admins can retrieve any lead. Users can only retrieve their own leads.",
+                "operationId": "7dbf45930f7ed715a2700502a29b2cda",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of the lead",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 123
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lead data retrieved successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead data retrieved successfully."
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "lead": {
+                                                    "type": "object",
+                                                    "allOf": [
+                                                        {
+                                                            "$ref": "#/components/schemas/Lead"
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request - Missing lead_id",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "lead_id is required."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Authentication Required."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Lead not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead not found."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Error retrieving lead."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/lead-adminupdate": {
+            "post": {
+                "tags": [
+                    "Leads"
+                ],
+                "summary": "Update lead status or remarks (Admin only)",
+                "description": "Allows an admin to update the application_status and/or application_remark of a lead by ID.",
+                "operationId": "6bfbf2c05e2e628214059c07a5d110ca",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "lead_id"
+                                ],
+                                "properties": {
+                                    "lead_id": {
+                                        "type": "integer",
+                                        "example": 123
+                                    },
+                                    "application_status": {
+                                        "type": "string",
+                                        "example": "Approved"
+                                    },
+                                    "application_remark": {
+                                        "type": "string",
+                                        "example": "Documents verified successfully."
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Lead updated successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead updated successfully"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "lead_id": {
+                                                    "type": "integer",
+                                                    "example": 123
+                                                },
+                                                "application_status": {
+                                                    "type": "string",
+                                                    "example": "Approved"
+                                                },
+                                                "application_remark": {
+                                                    "type": "string",
+                                                    "example": "Documents verified successfully."
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized - Admin token required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Admin authentication required."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Lead not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead not found"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Update failed",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Update failed: {error message}"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/loan/processed": {
+            "post": {
+                "tags": [
+                    "Loan"
+                ],
+                "summary": "Process a loan lead and send to third-party API",
+                "operationId": "244aaa04c020b6490e2b7c3f4fdc1cbb",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Loan"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Lead processed successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lead processed successfully"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Validation errors"
+                                        },
+                                        "errors": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Server Error"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Lead": {
+                "title": "Lead",
+                "description": "Lead data model",
+                "required": [
+                    "phone",
+                    "product_category_id",
+                    "product_sub_category_id",
+                    "name"
+                ],
+                "properties": {
+                    "phone": {
+                        "type": "string",
+                        "example": "1111111111"
+                    },
+                    "product_category_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "product_sub_category_id": {
+                        "type": "integer",
+                        "example": 2
+                    },
+                    "email": {
+                        "type": "string",
+                        "example": "lead@example.com"
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "John Doe"
+                    },
+                    "pan_no": {
+                        "type": "string",
+                        "example": "ABCDE1234F"
+                    },
+                    "company_name": {
+                        "type": "string",
+                        "example": "Antworks Pvt Ltd"
+                    },
+                    "address": {
+                        "type": "string",
+                        "example": "123, Main Street"
+                    },
+                    "pin_code": {
+                        "type": "string",
+                        "example": "110001"
+                    },
+                    "employment_status": {
+                        "type": "string",
+                        "example": "Salaried"
+                    },
+                    "monthly_income": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 50000
+                    },
+                    "city": {
+                        "type": "string",
+                        "example": "Delhi"
+                    },
+                    "state": {
+                        "type": "string",
+                        "example": "Delhi"
+                    }
+                },
+                "type": "object"
+            },
+            "LeadAdditional": {
+                "title": "LeadAdditional",
+                "description": "Lead additional data model",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "user_id": {
+                        "type": "integer",
+                        "example": 10
+                    },
+                    "lead_id": {
+                        "type": "integer",
+                        "example": 123
+                    },
+                    "product_id": {
+                        "type": "integer",
+                        "example": 10
+                    },
+                    "additional_data": {
+                        "type": "object",
+                        "example": {
+                            "key": "value"
+                        }
+                    },
+                    "transaction_status": {
+                        "type": "string",
+                        "example": "success"
+                    },
+                    "transaction_remark": {
+                        "type": "string",
+                        "example": "Optional remarks"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "Loan": {
+                "title": "Loan",
+                "required": [
+                    "product_category_id",
+                    "name",
+                    "mobile",
+                    "email",
+                    "pincode",
+                    "loanAmount"
+                ],
+                "properties": {
+                    "product_category_id": {
+                        "description": "Product Category ID",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "name": {
+                        "description": "Customer full name",
+                        "type": "string",
+                        "example": "John Doe"
+                    },
+                    "mobile": {
+                        "description": "Customer mobile number",
+                        "type": "string",
+                        "example": "9876543210"
+                    },
+                    "email": {
+                        "description": "Customer email",
+                        "type": "string",
+                        "format": "email",
+                        "example": "john@example.com"
+                    },
+                    "pincode": {
+                        "description": "Pincode of customer's location",
+                        "type": "string",
+                        "example": "560001"
+                    },
+                    "loanAmount": {
+                        "description": "Requested loan amount",
+                        "type": "number",
+                        "format": "float",
+                        "example": 500000
+                    }
+                },
+                "type": "object"
+            },
+            "ProductItem": {
+                "required": [
+                    "product_category",
+                    "sub_category",
+                    "product"
+                ],
+                "properties": {
+                    "product_category": {
+                        "description": "Product category ID",
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "sub_category": {
+                        "description": "Product sub-category ID",
+                        "type": "integer",
+                        "example": 4
+                    },
+                    "product": {
+                        "description": "Product ID",
+                        "type": "integer",
+                        "example": 2
+                    },
+                    "portal_url": {
+                        "description": "Portal URL",
+                        "type": "string",
+                        "example": "https://example.com",
+                        "nullable": true
+                    },
+                    "portal_username": {
+                        "description": "Portal username",
+                        "type": "string",
+                        "example": "user@example.com",
+                        "nullable": true
+                    },
+                    "portal_password": {
+                        "description": "Portal password",
+                        "type": "string",
+                        "example": "password123",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "bearerFormat": "JWT",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "UserProductUrl",
+            "description": "UserProductUrl"
+        },
+        {
+            "name": "Leads-Additional",
+            "description": "Leads-Additional"
+        },
+        {
+            "name": "Leads",
+            "description": "Leads"
+        },
+        {
+            "name": "Loan",
+            "description": "Loan"
+        }
+    ]
+}
